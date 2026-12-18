@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 420" preserveAspectRatio="none">
+<defs>
+  <linearGradient id="back" x2="0" y2="1">
+    <stop stop-color="#9756ff"/><stop offset=".4" stop-color="#663dee"/><stop offset="1" stop-color="#4832c7"/>
+  </linearGradient>
+  <linearGradient id="mid" x2=".08" y2=".9">
+    <stop stop-color="#5065ff"/><stop offset=".26" stop-color="#403bd3"/><stop offset=".76" stop-color="#3123a5"/><stop offset="1" stop-color="#21187c"/>
+  </linearGradient>
+  <linearGradient id="front" x2="0" y2="1">
+    <stop stop-color="#3433b6"/><stop offset="1" stop-color="#0e0d49"/>
+  </linearGradient>
+  <linearGradient id="rim">
+    <stop stop-color="#b0afff"/><stop offset=".4" stop-color="#ab55ee"/><stop offset=".57" stop-color="#da75ff"/><stop offset="1" stop-color="#868bff"/>
+  </linearGradient>
+  <path id="far" d="M-10 60Q82 21 137 129Q223 98 245 183Q283 157 314 196Q366 115 446 212Q504 191 522 257Q586 220 624 278Q746 203 835 304Q902 259 963 274Q998 182 1091 235Q1150 124 1220 191Q1247 155 1299 185Q1306 119 1386 141Q1430 37 1511 101Q1522 43 1610 25V430H-10Z"/>
+  <path id="near" d="M-10 116Q103 82 122 182Q166 147 216 200Q302 184 317 285Q367 233 412 279Q478 227 563 305Q658 289 687 343Q751 296 803 336Q893 290 967 348Q1007 250 1111 286Q1194 206 1260 263Q1301 169 1400 215Q1403 142 1491 147Q1523 77 1610 94V430H-10Z"/>
+  <path id="fronts" d="M-10 208Q83 190 129 292Q264 243 268 351Q316 316 369 358Q412 320 491 377Q515 352 553 379Q590 353 630 390Q697 378 731 423H868Q937 357 1047 407Q1103 345 1170 366Q1253 267 1342 339Q1400 213 1505 285Q1517 195 1610 185V430H-10Z"/>
+</defs>
+<g stroke-linejoin="round">
+<use href="#far" fill="url(#back)" stroke="url(#rim)" stroke-width="5" opacity=".49"/>
+<use href="#near" fill="url(#mid)" stroke="#8b83ff" stroke-width="4" opacity=".74"/>
+<use href="#near" y="6" fill="url(#mid)"/>
+<use href="#fronts" fill="url(#front)" stroke="#6558ed" stroke-width="5"/>
+<use href="#fronts" y="7" fill="url(#front)"/>
+<path fill="#121053" opacity=".68" d="M0 301Q50 281 84 332Q180 307 198 401Q250 367 278 411Q342 367 411 421H1262Q1307 389 1348 404Q1420 318 1460 366Q1526 273 1600 298V420H0Z"/>
+</g></svg>

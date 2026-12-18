@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0e0d43">
+  <title>Bubble Mayhem</title>
+  <meta name="description" content="Bounce, match and pop through 30 colorful levels, chase endless combos or race the clock in Bubble Mayhem.">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/lilita.woff2" as="font" crossorigin>
+  <link rel="preload" href="assets/mark.svg" as="image">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="gold" x2=".1" y2="1"><stop stop-color="#ffff96"/><stop offset=".6" stop-color="#ffce22"/><stop offset="1" stop-color="#ff8805"/></linearGradient>
+      <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#9ceaff"/></linearGradient>
+      <symbol id="sound" viewBox="0 0 32 32">
+        <path d="M2 12Q2 10 4 10H9L16 4Q19 2 19 6V26Q19 30 16 28L9 22H4Q2 22 2 20Z"/>
+        <path d="M23 10Q28 16 23 22M27 6Q35 16 27 26" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="muted" viewBox="0 0 32 32">
+        <path d="M2 12Q2 10 4 10H9L16 4Q19 2 19 6V26Q19 30 16 28L9 22H4Q2 22 2 20Z"/>
+        <path d="M23 12L30 20M23 20L30 12" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="gear" viewBox="0 0 32 32">
+        <path fill-rule="evenodd" d="M13 2Q16 1 19 2L20 5 23 6.5 26 5.5 29 10 27 13 28 16 31 18 29 23 25 23 23 26 23 29 18 31 15 28 12 28 9 30 5 26.5 6 23 4 20 1 19 1 13 4 12 6 9 5 6 10 3 12 5ZM21.5 16A5.5 5.5 0 1 0 10.5 16A5.5 5.5 0 1 0 21.5 16"/>
+      </symbol>
+      <symbol id="trophy" viewBox="0 0 40 40">
+        <path d="M12 8H3Q3 21 15 21M28 8H37Q37 21 25 21" stroke="#ffb61c" stroke-width="3.7" fill="none" stroke-linejoin="round"/>
+        <path d="M18 23H22L23 31 28 33Q30 33 30 37H10Q10 33 12 33L17 31Z" fill="url(#gold)"/>
+        <path d="M8 4Q8 2 10 2H30Q32 2 32 4Q32 26 20 26Q8 26 8 4" fill="url(#gold)"/>
+        <path d="M10 5H28M12 9Q12 16 15 19" stroke="#ffffb6" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <path d="M20 8L22 12 26 12 23 15 24 19 20 17 16 19 17 15 14 12 18 12Z" fill="#f58e04"/>
+      </symbol>
+      <symbol id="play" viewBox="0 0 40 40"><path d="M8 7Q8 1 14 4L35 16Q41 20 35 24L14 36Q8 39 8 33Z"/></symbol>
+      <symbol id="infinity" viewBox="0 0 44 40">
+        <path d="M22 20C17 13 14 10 10 10C0 10 0 30 10 30C18 30 27 10 34 10C44 10 44 30 34 30C29 30 26 25 22 20Z" stroke="currentColor" fill="none" stroke-width="5.8"/>
+      </symbol>
+      <symbol id="timer" viewBox="0 0 40 40">
+        <path d="M16 4H24M20 5V9M31 13L34 10M20 16V23L25 26" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/>
+        <circle cx="20" cy="23" r="14" stroke="currentColor" stroke-width="4.3" fill="none"/>
+      </symbol>
+      <symbol id="grid" viewBox="0 0 32 32">
+        <g fill="url(#ice)">
+          <rect x="1" y="1" width="13.5" height="13.5" rx="3.6"/><rect x="17.5" y="1" width="13.5" height="13.5" rx="3.6"/>
+          <rect x="1" y="17.5" width="13.5" height="13.5" rx="3.6"/><rect x="17.5" y="17.5" width="13.5" height="13.5" rx="3.6"/>
+        </g>
+      </symbol>
+      <symbol id="star" viewBox="0 0 32 32"><path d="M14 2Q16 -1 18 2L22 10 30 11Q33 12 31 15L25 21 26 29Q26 32 23 31L16 27 9 31Q6 32 6 29L7 21 1 15Q-1 12 2 11L10 10Z"/></symbol>
+      <symbol id="medal" viewBox="0 0 40 40">
+        <path d="M10 19L2 35 10 33 15 39 21 23 25 39 30 33 38 35 30 19" fill="#ff387b" stroke="#ff8dbe"/>
+        <circle cx="20" cy="15" r="14" fill="url(#gold)" stroke="#fff98d" stroke-width="1.2"/>
+        <circle cx="20" cy="15" r="10" fill="#ff9619"/>
+        <use href="#star" x="12" y="6" width="16" height="17" fill="#fffca5"/>
+      </symbol>
+      <symbol id="help" viewBox="0 0 32 32">
+        <path d="M8 10C8 0 24 0 24 9C24 15 16 15 16 20" fill="none" stroke="currentColor" stroke-width="5.8" stroke-linecap="round"/>
+        <circle cx="16" cy="27.4" r="3.4"/>
+      </symbol>
+      <symbol id="pause" viewBox="0 0 32 32"><rect x="5" y="3" width="8" height="26" rx="3"/><rect x="19" y="3" width="8" height="26" rx="3"/></symbol>
+      <symbol id="close" viewBox="0 0 32 32"><path d="M7 7L25 25M7 25L25 7" fill="none" stroke="currentColor" stroke-width="5.8" stroke-linecap="round"/></symbol>
+      <symbol id="lock" viewBox="0 0 32 32"><rect x="4" y="13" width="24" height="17" rx="4"/><path d="M9 15V10A7 7 0 0 1 23 10V15" fill="none" stroke="currentColor" stroke-width="4"/></symbol>
+      <symbol id="copy" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="3"><rect x="12" y="12" width="17" height="17" rx="4"/><path d="M20 8V6Q20 3 17 3H6Q3 3 3 6V17Q3 20 6 20H8"/></g></symbol>
+    </defs>
+  </svg>
+  <div id="sky" aria-hidden="true"><div class="clouds"></div></div>
+  <div id="flock" aria-hidden="true"></div>
+  <main id="menu">
+    <header>
+      <button class="best glass" data-act="records" aria-label="High scores">
+        <svg><use href="#trophy"/></svg>
+        <span>Best score<strong id="best">0</strong></span>
+      </button>
+      <div class="tools">
+        <button class="round glass" data-act="sound" aria-label="Mute sound"><svg><use href="#sound"/></svg></button>
+        <button class="round glass" data-act="settings" aria-label="Settings"><svg><use href="#gear"/></svg></button>
+      </div>
+    </header>
+    <div class="menu-stack">
+      <h1><img src="assets/mark.svg" alt="Bubble Mayhem" draggable="false"><i class="spark"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i></h1>
+      <nav class="modes" aria-label="Choose a game mode">
+        <button class="jelly lime" data-act="classic"><svg><use href="#play"/></svg><span>Classic</span></button>
+        <button class="jelly blue" data-act="endless"><svg><use href="#infinity"/></svg><span>Endless</span></button>
+        <button class="jelly violet" data-act="time"><svg><use href="#timer"/></svg><span>Time Attack</span></button>
+      </nav>
+      <nav class="links" aria-label="More options">
+        <button data-act="levels"><span class="glass"><svg><use href="#grid"/></svg></span>Levels</button>
+        <button data-act="achievements"><span class="glass"><svg><use href="#medal"/></svg></span>Achievements</button>
+        <button data-act="help"><span class="glass"><svg><use href="#help"/></svg></span>How to Play</button>
+      </nav>
+    </div>
+  </main>
+  <main id="arena" hidden>
+    <img class="corner-mark" alt="Bubble Mayhem" src="assets/mark.svg">
+    <div id="stage">
+      <div class="hud">
+        <div class="hud-info"><span id="mode"></span><strong id="progress"></strong></div>
+        <div class="hud-info points"><span>Score</span><strong id="score" aria-live="polite">0</strong></div>
+        <div class="tools">
+          <button class="round glass" data-act="sound" aria-label="Mute sound"><svg><use href="#sound"/></svg></button>
+          <button class="round glass" data-act="pause" aria-label="Pause"><svg><use href="#pause"/></svg></button>
+        </div>
+      </div>
+      <div class="field">
+        <div id="pressure" aria-label="Shots until ceiling descends"></div>
+        <canvas id="rack" width="420" height="698" aria-hidden="true"></canvas>
+        <canvas id="game" tabindex="-1" width="420" height="698" aria-label="Bubble board. Aim and release to shoot. Arrow keys aim, Enter fires, Space swaps."></canvas>
+        <button id="swap" data-act="swap" aria-label="Swap bubbles"></button>
+        <div id="tip" aria-live="polite"></div>
+      </div>
+      <div id="controls"></div>
+    </div>
+  </main>
+  <dialog id="dialog" aria-labelledby="heading"><div class="panel"></div></dialog>
+  <div id="toast" role="status"></div>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

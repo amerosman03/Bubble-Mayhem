@@ -1,0 +1,16 @@
+{
+  "name": "bubble-mayhem",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 3000 --bind 0.0.0.0",
+    "test": "node --test",
+    "build": "node build.js",
+    "test:browser": "node tests/browser.cjs",
+    "test:pages": "node tests/browser.cjs --pages"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright": "1.62.1"
+  }
+}
