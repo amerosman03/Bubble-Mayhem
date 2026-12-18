@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const { existsSync, readFileSync } = require('node:fs');
 const { createServer } = require('node:http');
 const { once } = require('node:events');
-const { chromium, webkit } = require('playwright');
+const { chromium, webkit, devices } = require('playwright');
 let url = process.env.GAME_URL || 'http://127.0.0.1:3000/';
 // Use the real Pages subdirectory. Missing assets must return 404, never a
 // development server fallback that would hide root-relative references.
@@ -224,6 +224,26 @@ async function desktop(browser) {
   await page.close();
 }
 
+// Start each phone in a fresh context. Test the first interaction while the
+// address bar is visible, as well as the full-height viewport used below.
+async function menuLaunches(browser) {
+  for (const phone of ['iPhone SE', 'iPhone 13', 'iPhone 14 Pro Max']) {
+    const page = await browser.newPage(devices[phone]);
+    watch(page);
+    await page.goto(url);
+    const help = page.getByRole('button', { name: 'How to Play', exact: true });
+    const onTarget = await help.evaluate((button) => {
+      const { x, y, width, height } = button.getBoundingClientRect();
+      return document.elementFromPoint(x + width / 2, y + height / 2) === button;
+    });
+    assert(onTarget, phone + ' must expose the Help button at its center');
+    await help.tap();
+    await page.getByRole('heading', { name: 'How to Play' }).waitFor();
+    await page.close();
+  }
+  console.log(browser.browserType().name() + ' first tap opens How to Play on all three iPhone profiles');
+}
+
 async function mobile(browser) {
   const page = await browser.newPage({
     viewport: { width: 390, height: 844 },
@@ -300,8 +320,15 @@ async function mobile(browser) {
     [1280, 720],
   ]) {
     await page.setViewportSize({ width, height });
+    // WebKit updates the JS viewport before relaying out fixed-position
+    // elements. Measure the board only once the containing play area follows.
     await page.waitForFunction(
-      ([width, height]) => innerWidth === width && innerHeight === height,
+      ([width, height]) => {
+        const arena = document.querySelector('#arena').getBoundingClientRect();
+        return (
+          innerWidth === width && innerHeight === height && arena.width === width && arena.height === height
+        );
+      },
       [width, height],
     );
     const rack = await page.locator('#rack').boundingBox(),
@@ -332,10 +359,15 @@ async function check(browserType) {
   const browser = await browserType.launch({ executablePath });
   try {
     if (browserType === chromium) await desktop(browser);
+    await menuLaunches(browser);
     await mobile(browser);
     assert.deepEqual(errors, []);
     console.log('No browser errors or external requests');
   } catch (e) {
+    if (process.env.GITHUB_ACTIONS) {
+      const message = e.message.replaceAll('%', '%25').replaceAll('\r', '%0D').replaceAll('\n', '%0A');
+      console.error(`::error file=tests/browser.cjs,title=${browserType.name()} browser check::${message}`);
+    }
     for (const context of browser.contexts())
       for (const page of context.pages()) {
         console.error(await page.locator('body').innerText(), errors);
